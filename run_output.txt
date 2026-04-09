@@ -1,0 +1,27 @@
+=== peterson ===
+reachable states: 26
+mutual exclusion holds: True
+deadlocks found: 0
+
+=== naive_flags ===
+reachable states: 24
+mutual exclusion holds: True
+deadlocks found: 2
+first deadlock trace:
+  0. State(P0=set_flag, P1=set_flag, flag0=False, flag1=False, turn=0)
+  1. P0: flag[0] := True
+     State(P0=await_other_false, P1=set_flag, flag0=True, flag1=False, turn=0)
+  2. P1: flag[1] := True
+     State(P0=await_other_false, P1=await_other_false, flag0=True, flag1=True, turn=0)
+
+=== racey_no_wait ===
+reachable states: 13
+mutual exclusion holds: False
+deadlocks found: 0
+counterexample to mutual exclusion:
+  0. State(P0=set_flag, P1=set_flag, flag0=False, flag1=False, turn=0)
+  1. P0: flag[0] := True
+     State(P0=critical, P1=set_flag, flag0=True, flag1=False, turn=0)
+  2. P1: flag[1] := True
+     State(P0=critical, P1=critical, flag0=True, flag1=True, turn=0)
+
